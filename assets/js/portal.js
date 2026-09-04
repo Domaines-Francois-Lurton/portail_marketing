@@ -102,8 +102,6 @@
     setText(el.subtitle, brand.subtitle);
     setText(el.footer, brand.footer);
 
-    if (brand.title) document.title = brand.eyebrow || document.title;
-
     var now = new Date();
     if (el.date) {
       el.date.textContent = formatDate(now);
