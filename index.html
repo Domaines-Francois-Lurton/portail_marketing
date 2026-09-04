@@ -41,10 +41,14 @@
 
     <div class="announcement" id="announcement" role="status">
       <span class="announcement__dot" aria-hidden="true"></span>
-      <p class="announcement__text">
-        <strong id="announcement-label">Annonce interne :</strong>
-        <span id="announcement-text"></span>
-      </p>
+      <div class="announcement__viewport">
+        <div class="announcement__track" id="announcement-track">
+          <p class="announcement__item" id="announcement-item">
+            <strong class="announcement__label"></strong>
+            <span class="announcement__body"></span>
+          </p>
+        </div>
+      </div>
     </div>
 
     <div class="search">

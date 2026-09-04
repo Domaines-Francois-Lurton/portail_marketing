@@ -23,12 +23,17 @@ window.PORTAL_CONFIG = {
   theme: 'frais',
 
   /* --- Annonce interne -----------------------------------------
-     Passez `show` à false pour masquer complètement le bandeau.
+     Le bandeau défile en continu, sur une seule ligne.
+     `show`      : false masque complètement le bandeau.
+     `direction` : 'gauche-droite' ou 'droite-gauche'.
+     `vitesse`   : pixels par seconde (plus grand = plus rapide).
      -------------------------------------------------------------- */
   announcement: {
     show: true,
+    direction: 'droite-gauche',
+    vitesse: 35,
     label: 'Annonce interne :',
-    text: 'Bienvenue sur le nouveau portail. Retrouvez ici toutes les applications marketing du domaine.',
+    text: 'Bienvenue sur le nouveau portail marketing. Retrouvez ici toutes les applications marketing du groupe',
   },
 
   /* --- Applications --------------------------------------------
@@ -51,7 +56,7 @@ window.PORTAL_CONFIG = {
       initials: 'WA',
       color: ['oklch(0.72 0.13 165)', 'oklch(0.58 0.14 165)'],
       url: 'https://domaines-francois-lurton.github.io/wine_awards_tracker/',
-      desc: 'Suivi des médailles et distinctions obtenues par les vins du domaine.',
+      desc: 'Suivi des médailles et distinctions obtenues par nos vins et marques.',
     },
     {
       id: 'signature',
@@ -59,7 +64,7 @@ window.PORTAL_CONFIG = {
       initials: 'SE',
       color: ['oklch(0.72 0.12 45)', 'oklch(0.6 0.15 40)'],
       url: 'https://domaines-francois-lurton.github.io/signature_email_app/',
-      desc: 'Générateur de signatures email harmonisées pour toute l’équipe.',
+      desc: 'Générateur de signatures email harmonisées pour les équipes.',
     },
     {
       id: 'press',
@@ -67,7 +72,7 @@ window.PORTAL_CONFIG = {
       initials: 'PT',
       color: ['oklch(0.7 0.13 320)', 'oklch(0.56 0.16 320)'],
       url: 'https://domaines-francois-lurton.github.io/press-tracker/',
-      desc: 'Suivi des retombées presse et mentions médiatiques du domaine.',
+      desc: 'Suivi de tous les échantillons envoyés à la presse.',
     },
   ],
 };
