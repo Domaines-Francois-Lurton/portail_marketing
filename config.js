@@ -33,7 +33,7 @@ window.PORTAL_CONFIG = {
     direction: 'droite-gauche',
     vitesse: 35,
     label: 'Annonce interne :',
-    text: 'Bienvenue sur le nouveau portail marketing. Retrouvez ici toutes les applications marketing du groupe',
+    text: 'Bienvenue sur le nouveau portail marketing. Retrouvez ici toutes les applications marketing du groupe.',
   },
 
   /* --- Applications --------------------------------------------
