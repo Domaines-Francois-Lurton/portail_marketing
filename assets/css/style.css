@@ -358,10 +358,30 @@ a:hover { color: var(--accent-hover); }
 
 .tile__body { min-width: 0; }
 .tile__name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
   font-size: 14px;
   font-weight: 600;
   color: var(--ink-800);
   margin-bottom: 3px;
+}
+
+/* Étiquette d'état (« En travaux »). Ton ambré : signale sans alarmer,
+   et ne peut se confondre avec aucune couleur de pastille existante. */
+.tile__flag {
+  flex-shrink: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: oklch(0.48 0.11 68);
+  background: oklch(0.95 0.045 82);
+  box-shadow: inset 0 0 0 1px oklch(0.75 0.09 75 / 0.4);
 }
 .tile__desc {
   font-size: 12.5px;

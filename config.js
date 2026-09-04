@@ -27,19 +27,25 @@ window.PORTAL_CONFIG = {
      `show`      : false masque complètement le bandeau.
      `direction` : 'gauche-droite' ou 'droite-gauche'.
      `vitesse`   : pixels par seconde (plus grand = plus rapide).
+     `label`     : intitule en gras devant le message ; laisser vide
+                   ('') pour n'afficher que le message.
      -------------------------------------------------------------- */
   announcement: {
     show: true,
     direction: 'droite-gauche',
     vitesse: 35,
-    label: 'Annonce interne :',
-    text: 'Bienvenue sur le nouveau portail marketing. Retrouvez ici toutes les applications marketing du groupe.',
+    label: '',
+    text: 'Bienvenue sur le nouveau portail marketing. Retrouvez ici toutes les applications qui peuvent vous être utiles.',
   },
 
   /* --- Applications --------------------------------------------
      Pour ajouter une application, dupliquez un bloc { ... } et
      adaptez les valeurs. `initials` = 2 lettres affichées sur la
      pastille. `color` = dégradé de la pastille (début, fin).
+
+     `badge` est facultatif : le texte indiqué s'affiche en petite
+     étiquette à côté du nom (« En travaux », « Nouveau »...).
+     Supprimez la ligne quand l'application est prête.
      -------------------------------------------------------------- */
   apps: [
     {
@@ -49,6 +55,7 @@ window.PORTAL_CONFIG = {
       color: ['oklch(0.68 0.13 250)', 'oklch(0.55 0.16 258)'],
       url: 'https://domaines-francois-lurton.github.io/bible_DFL/',
       desc: 'Référentiel de marque et argumentaire produits Domaines François Lurton.',
+      badge: 'En travaux',
     },
     {
       id: 'wine-awards',
@@ -73,6 +80,15 @@ window.PORTAL_CONFIG = {
       color: ['oklch(0.7 0.13 320)', 'oklch(0.56 0.16 320)'],
       url: 'https://domaines-francois-lurton.github.io/press-tracker/',
       desc: 'Suivi de tous les échantillons envoyés à la presse.',
+    },
+    {
+      id: 'label-explorer',
+      name: 'Label Explorer',
+      initials: 'LE',
+      color: ['oklch(0.72 0.12 207)', 'oklch(0.57 0.14 212)'],
+      url: 'https://domaines-francois-lurton.github.io/label_explorer/',
+      desc: 'Application regroupant toutes les créations d’étiquettes - 2nd label.',
+      badge: 'En travaux',
     },
   ],
 };

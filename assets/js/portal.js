@@ -111,7 +111,12 @@
     if (announcement.show === false) {
       if (el.announcement) el.announcement.remove();
     } else {
-      setText(el.announcementItem.querySelector(".announcement__label"), announcement.label);
+      // Sans intitulé, on retire le <strong> plutôt que de le vider :
+      // un élément vide laisserait une espace avant le message.
+      var labelNode = el.announcementItem.querySelector(".announcement__label");
+      if (announcement.label) labelNode.textContent = announcement.label;
+      else labelNode.remove();
+
       setText(el.announcementItem.querySelector(".announcement__body"), announcement.text);
       setupMarquee();
     }
@@ -141,7 +146,18 @@
 
     var name = document.createElement("div");
     name.className = "tile__name";
-    name.textContent = app.name || "Sans titre";
+
+    var label = document.createElement("span");
+    label.textContent = app.name || "Sans titre";
+    name.appendChild(label);
+
+    // Étiquette facultative (« En travaux », « Nouveau »...).
+    if (app.badge) {
+      var flag = document.createElement("span");
+      flag.className = "tile__flag";
+      flag.textContent = app.badge;
+      name.appendChild(flag);
+    }
 
     var desc = document.createElement("div");
     desc.className = "tile__desc";
