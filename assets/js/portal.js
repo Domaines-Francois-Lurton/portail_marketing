@@ -19,8 +19,8 @@
     subtitle: document.getElementById("hero-subtitle"),
     date: document.getElementById("header-date"),
     announcement: document.getElementById("announcement"),
-    announcementLabel: document.getElementById("announcement-label"),
-    announcementText: document.getElementById("announcement-text"),
+    announcementTrack: document.getElementById("announcement-track"),
+    announcementItem: document.getElementById("announcement-item"),
     search: document.getElementById("search"),
     count: document.getElementById("app-count"),
     grid: document.getElementById("app-grid"),
@@ -52,8 +52,44 @@
     return label.charAt(0).toUpperCase() + label.slice(1);
   }
 
-  function isExternal(url) {
-    return /^https?:\/\//i.test(url) && url.indexOf(window.location.origin) !== 0;
+  /* --- Bandeau défilant ---------------------------------------
+     Doit rester sur une seule ligne et boucler sans couture : on
+     duplique le message, puis on translate la piste de la largeur
+     exacte d'un exemplaire (message + espacement). La durée est
+     déduite de cette distance pour que la vitesse reste constante,
+     quelle que soit la longueur du texte.
+     -------------------------------------------------------------- */
+
+  var MARQUEE_GAP = 64; // doit correspondre au `gap` de .announcement__track
+
+  function setupMarquee() {
+    var track = el.announcementTrack;
+    var item = el.announcementItem;
+    if (!track || !item) return;
+
+    if (announcement.direction === "droite-gauche") {
+      el.announcement.classList.remove("announcement--ltr");
+    } else {
+      el.announcement.classList.add("announcement--ltr");
+    }
+
+    // Second exemplaire, invisible pour les lecteurs d'écran.
+    var clone = item.cloneNode(true);
+    clone.removeAttribute("id");
+    clone.setAttribute("aria-hidden", "true");
+    track.appendChild(clone);
+
+    var speed = Number(announcement.vitesse) > 0 ? Number(announcement.vitesse) : 60;
+
+    function measure() {
+      var distance = item.getBoundingClientRect().width + MARQUEE_GAP;
+      track.style.setProperty("--marquee-distance", distance + "px");
+      track.style.setProperty("--marquee-duration", distance / speed + "s");
+    }
+
+    measure();
+    // Les largeurs changent une fois la police Inter chargée : on remesure.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   }
 
   /* --- Rendu statique ---------------------------------------- */
@@ -77,8 +113,9 @@
     if (announcement.show === false) {
       if (el.announcement) el.announcement.remove();
     } else {
-      setText(el.announcementLabel, announcement.label);
-      setText(el.announcementText, announcement.text);
+      setText(el.announcementItem.querySelector(".announcement__label"), announcement.label);
+      setText(el.announcementItem.querySelector(".announcement__body"), announcement.text);
+      setupMarquee();
     }
   }
 
@@ -89,10 +126,9 @@
     link.className = "tile";
     link.href = app.url || "#";
     link.style.animationDelay = Math.min(index, 12) * 0.03 + "s";
-    if (isExternal(app.url)) {
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-    }
+    // Chaque application s'ouvre à côté du portail, jamais à sa place.
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
 
     var badge = document.createElement("span");
     badge.className = "tile__badge";

@@ -199,13 +199,51 @@ a:hover { color: var(--accent-hover); }
   background: var(--banner-dot);
   flex-shrink: 0;
 }
-.announcement__text {
+
+/* Bandeau défilant : une seule ligne, boucle sans couture.
+   La piste contient le message deux fois ; on la translate de la largeur
+   d'un exemplaire (--marquee-distance, mesurée en JS), si bien que le
+   second exemplaire arrive exactement là où le premier a commencé. */
+.announcement__viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  /* Estompe les deux bords pour que le texte n'apparaisse pas net. */
+  mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+}
+
+.announcement__track {
+  display: flex;
+  width: max-content;
+  gap: 64px;
+  will-change: transform;
+  animation: marqueeRtl linear infinite;
+  animation-duration: var(--marquee-duration, 20s);
+}
+.announcement--ltr .announcement__track { animation-name: marqueeLtr; }
+
+/* Lecture au survol : le défilement se met en pause. */
+.announcement:hover .announcement__track,
+.announcement:focus-within .announcement__track { animation-play-state: paused; }
+
+.announcement__item {
   font-size: 13px;
   color: var(--ink-700);
   margin: 0;
   line-height: 1.4;
+  white-space: nowrap;
 }
-.announcement__text strong { font-weight: 600; }
+.announcement__label { font-weight: 600; }
+
+@keyframes marqueeRtl {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(-1 * var(--marquee-distance, 0px))); }
+}
+@keyframes marqueeLtr {
+  from { transform: translateX(calc(-1 * var(--marquee-distance, 0px))); }
+  to   { transform: translateX(0); }
+}
 
 /* --- Recherche ----------------------------------------------- */
 .search {
@@ -362,8 +400,7 @@ a:hover { color: var(--accent-hover); }
   .main { padding-top: 40px; padding-bottom: 48px; }
   .hero__title { font-size: 28px; }
   .hero__subtitle { font-size: 14px; }
-  .announcement { margin-bottom: 28px; align-items: flex-start; }
-  .announcement__dot { margin-top: 6px; }
+  .announcement { margin-bottom: 28px; padding: 14px 16px; }
   .search { margin-bottom: 32px; }
   .search__hint { display: none; }
   .grid { grid-template-columns: 1fr; }
@@ -378,4 +415,16 @@ a:hover { color: var(--accent-hover); }
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+
+  /* Pas de défilement : le message reste lisible, en clair et sur place.
+     (Sans cette exception, la règle ci-dessus figerait la piste en fin
+     d'animation, c'est-à-dire hors du cadre.) */
+  .announcement__track {
+    animation: none !important;
+    transform: none !important;
+    width: auto;
+  }
+  .announcement__viewport { mask-image: none; -webkit-mask-image: none; }
+  .announcement__item { white-space: normal; }
+  .announcement__item[aria-hidden="true"] { display: none; }
 }
