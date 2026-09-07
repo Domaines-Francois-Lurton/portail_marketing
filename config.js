@@ -90,5 +90,13 @@ window.PORTAL_CONFIG = {
       desc: 'Application regroupant toutes les créations d’étiquettes - 2nd label.',
       badge: 'En travaux',
     },
+    {
+      id: 'notion',
+      name: 'Notion',
+      initials: 'NT',
+      color: ['oklch(0.62 0.015 255)', 'oklch(0.45 0.018 260)'],
+      url: 'https://magenta-sassafras-9e0.notion.site/5722af3b59524565b91ef9fe0f243ec1?v=2d66332dfc894c34808e53444ee2f9b2',
+      desc: 'Planning de travail : suivez l’avancement des différents projets marketing.',
+    },
   ],
 };

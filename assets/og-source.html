@@ -71,10 +71,14 @@
   }
 
   /* --- Bas : les applications --- */
-  /* Les pastilles doivent tenir sur une seule ligne (1024 px utiles).
-     A partir de six applications, il faudra reduire encore ou passer
-     sur deux rangees. */
-  .apps { display: flex; gap: 10px; }
+  /* Trois pastilles par rangee, quel que soit le nombre d'applications :
+     la grille se remplit d'elle-meme et reste equilibree (6 -> 3+3).
+     Les colonnes se calent sur le libelle le plus long. */
+  .apps {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    gap: 10px;
+  }
   .chip {
     display: flex; align-items: center; gap: 9px;
     padding: 9px 16px 9px 9px;
@@ -136,6 +140,10 @@
         <div class="chip">
           <span class="chip__badge" style="background:linear-gradient(160deg, oklch(0.72 0.12 207), oklch(0.57 0.14 212));">LE</span>
           <span class="chip__name">Label Explorer</span>
+        </div>
+        <div class="chip">
+          <span class="chip__badge" style="background:linear-gradient(160deg, oklch(0.62 0.015 255), oklch(0.45 0.018 260));">NT</span>
+          <span class="chip__name">Notion</span>
         </div>
       </div>
       <p class="footer">François Lurton SA</p>
