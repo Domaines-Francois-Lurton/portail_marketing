@@ -98,5 +98,13 @@ window.PORTAL_CONFIG = {
       url: 'https://magenta-sassafras-9e0.notion.site/5722af3b59524565b91ef9fe0f243ec1?v=2d66332dfc894c34808e53444ee2f9b2',
       desc: 'Suivez l’avancement des différents projets marketing.',
     },
+    {
+      id: 'pdm-presse',
+      name: 'PDM Presse',
+      initials: 'PP',
+      color: ['oklch(0.66 0.16 294)', 'oklch(0.52 0.18 300)'],
+      url: 'https://domaines-francois-lurton.github.io/PDM_PRESS_APP/',
+      desc: 'Outil d’aide à la rédaction des PDM pour envoi presse.',
+    },
   ],
 };
