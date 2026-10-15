@@ -106,5 +106,13 @@ window.PORTAL_CONFIG = {
       url: 'https://domaines-francois-lurton.github.io/PDM_PRESS_APP/',
       desc: 'Outil d’aide à la rédaction des PDM pour envoi presse.',
     },
+    {
+      id: 'depots-de-marques',
+      name: 'Dépôts de Marques',
+      initials: 'DM',
+      color: ['oklch(0.63 0.17 28)', 'oklch(0.49 0.16 22)'],
+      url: 'https://domaines-francois-lurton.github.io/DM/',
+      desc: 'Portefeuille des marques François Lurton.',
+    },
   ],
 };
