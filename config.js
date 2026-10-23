@@ -88,7 +88,6 @@ window.PORTAL_CONFIG = {
       color: ['oklch(0.72 0.12 207)', 'oklch(0.57 0.14 212)'],
       url: 'https://domaines-francois-lurton.github.io/label_explorer/',
       desc: 'Application regroupant toutes les créations d’étiquettes.',
-      badge: 'En travaux',
     },
     {
       id: 'notion',
