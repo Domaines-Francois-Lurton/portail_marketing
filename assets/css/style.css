@@ -356,6 +356,15 @@ a:hover { color: var(--accent-hover); }
   letter-spacing: 0.01em;
 }
 
+/* Icône propre à l'application (champ `icon` de config.js). */
+.tile__icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
 .tile__body { min-width: 0; }
 .tile__name {
   display: flex;

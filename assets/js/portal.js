@@ -137,9 +137,24 @@
     badge.className = "tile__badge";
     badge.setAttribute("aria-hidden", "true");
     var colors = app.color || [];
-    badge.style.backgroundImage =
-      "linear-gradient(160deg, " + (colors[0] || "#7b8ea3") + ", " + (colors[1] || "#4b5c70") + ")";
-    badge.textContent = app.initials || (app.name || "?").slice(0, 2).toUpperCase();
+    function paintInitials() {
+      badge.style.backgroundImage =
+        "linear-gradient(160deg, " + (colors[0] || "#7b8ea3") + ", " + (colors[1] || "#4b5c70") + ")";
+      badge.textContent = app.initials || (app.name || "?").slice(0, 2).toUpperCase();
+    }
+
+    // `icon` facultatif : l'image remplace la pastille à initiales.
+    // Si elle ne se charge pas, on retombe sur les initiales.
+    if (app.icon) {
+      var icon = document.createElement("img");
+      icon.className = "tile__icon";
+      icon.alt = "";
+      icon.src = app.icon;
+      icon.addEventListener("error", paintInitials);
+      badge.appendChild(icon);
+    } else {
+      paintInitials();
+    }
 
     var body = document.createElement("div");
     body.className = "tile__body";

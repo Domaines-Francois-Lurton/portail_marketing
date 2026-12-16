@@ -46,6 +46,9 @@ window.PORTAL_CONFIG = {
      `badge` est facultatif : le texte indiqué s'affiche en petite
      étiquette à côté du nom (« En travaux », « Nouveau »...).
      Supprimez la ligne quand l'application est prête.
+
+     `icon` est facultatif : chemin d'une image (rangée dans
+     assets/icons/) affichée à la place de la pastille à initiales.
      -------------------------------------------------------------- */
   apps: [
     {
@@ -117,7 +120,8 @@ window.PORTAL_CONFIG = {
       id: 'generateur-ft',
       name: 'Générateur de Fiches Techniques',
       initials: 'FT',
-      color: ['oklch(0.74 0.15 135)', 'oklch(0.59 0.16 140)'],
+      color: ['#4a78b5', '#14263f'],
+      icon: 'assets/icons/generateur-ft.svg',
       url: 'https://generateur-ft.web.app/',
       desc: 'Création et mise en forme des fiches techniques DFL.',
     },
