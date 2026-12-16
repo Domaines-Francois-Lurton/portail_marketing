@@ -22,6 +22,13 @@ window.PORTAL_CONFIG = {
      -------------------------------------------------------------- */
   theme: 'frais',
 
+  /* --- Décor de saison -----------------------------------------
+     'noel' : neige sur toute la page et chapeau sur la première
+              lettre du titre.
+     ''     : aucun décor (à remettre après les fêtes).
+     -------------------------------------------------------------- */
+  saison: 'noel',
+
   /* --- Annonce interne -----------------------------------------
      Le bandeau défile en continu, sur une seule ligne.
      `show`      : false masque complètement le bandeau.
@@ -46,9 +53,6 @@ window.PORTAL_CONFIG = {
      `badge` est facultatif : le texte indiqué s'affiche en petite
      étiquette à côté du nom (« En travaux », « Nouveau »...).
      Supprimez la ligne quand l'application est prête.
-
-     `icon` est facultatif : chemin d'une image (rangée dans
-     assets/icons/) affichée à la place de la pastille à initiales.
      -------------------------------------------------------------- */
   apps: [
     {
@@ -119,9 +123,8 @@ window.PORTAL_CONFIG = {
     {
       id: 'generateur-ft',
       name: 'Générateur de Fiches Techniques',
-      initials: 'FT',
+      initials: 'GT',
       color: ['#4a78b5', '#14263f'],
-      icon: 'assets/icons/generateur-ft.svg',
       url: 'https://generateur-ft.web.app/',
       desc: 'Création et mise en forme des fiches techniques DFL.',
     },

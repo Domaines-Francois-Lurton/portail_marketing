@@ -92,6 +92,201 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   }
 
+  /* --- Décor de saison -----------------------------------------
+     Activé par `saison: 'noel'` dans config.js. Tout est décoratif :
+     masqué aux lecteurs d'écran, sans effet sur les clics, et la
+     neige est retirée si l'utilisateur a réduit les animations.
+     -------------------------------------------------------------- */
+
+  var SNOW_FLAKES = 90;
+
+  // Tirage pseudo-aléatoire à graine fixe : la neige est irrégulière
+  // mais identique à chaque chargement (pas de saut au rafraîchissement).
+  function makeRandom(seed) {
+    return function () {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    };
+  }
+
+  function buildSnow() {
+    var random = makeRandom(2026);
+    var snow = document.createElement("div");
+    snow.className = "snow";
+    snow.setAttribute("aria-hidden", "true");
+
+    for (var i = 0; i < SNOW_FLAKES; i++) {
+      // Trois plans : lointain (petit, lent, pâle), moyen, proche.
+      var depth = i % 3;
+      var fall = [24, 18, 13][depth] * (0.85 + random() * 0.4);
+      var flake = document.createElement("span");
+      flake.className = "snow__flake";
+      // De -6 % à 100 % : le vent pousse vers la droite, il faut donc
+      // aussi des flocons qui entrent par le bord gauche.
+      flake.style.setProperty("--x", (((i + random()) * 106) / SNOW_FLAKES - 6).toFixed(2) + "%");
+      flake.style.setProperty("--size", [4, 6, 9][depth] + "px");
+      flake.style.setProperty("--glow", [0.6, 0.85, 1][depth]);
+      flake.style.setProperty("--fall", fall.toFixed(2) + "s");
+      flake.style.setProperty("--sway", (2.6 + random() * 2).toFixed(2) + "s");
+      // Délai négatif : la neige tombe déjà à l'ouverture de la page.
+      flake.style.setProperty("--delay", (-random() * fall).toFixed(2) + "s");
+      snow.appendChild(flake);
+    }
+
+    // Avant .shell dans le document : la neige passe derrière le contenu.
+    document.body.insertBefore(snow, document.body.firstChild);
+  }
+
+  // Écrit le titre en isolant sa première lettre, sur laquelle on
+  // accroche le bonnet. Le bonnet est un vrai élément (et non un
+  // pseudo-élément) pour pouvoir recevoir les clics de l'easter egg.
+  var hat = null;
+
+  function crownTitle(text, isEgg) {
+    var title = el.title;
+    if (!title || !text) return;
+
+    if (!hat) {
+      hat = document.createElement("span");
+      hat.className = "hero__hat";
+      hat.setAttribute("aria-hidden", "true");
+      hat.addEventListener("click", onHatClick);
+    }
+
+    var initial = document.createElement("span");
+    initial.className = isEgg ? "hero__initial hero__initial--egg" : "hero__initial";
+    initial.textContent = text.charAt(0);
+    initial.appendChild(hat);
+
+    title.textContent = "";
+    title.appendChild(initial);
+    title.appendChild(document.createTextNode(text.slice(1)));
+  }
+
+  /* Easter egg : cinq clics rapprochés sur le bonnet déclenchent une
+     pluie de confettis et un message, pendant quelques secondes. */
+
+  var EGG_CLICKS = 5;
+  var EGG_CLICK_GAP = 1500; // ms maximum entre deux clics
+  var EGG_DURATION = 8000; // ms
+  var EGG_MESSAGE = "Joyeuses fêtes de fin d’année !";
+  var CONFETTI_COUNT = 180;
+  var CONFETTI_LIFE = 5; // secondes
+  var CONFETTI_COLORS = ["#e32a17", "#f5b301", "#2f9e63", "#4a78b5", "#e0559a", "#8a5cd6"];
+
+  var hatClicks = 0;
+  var hatTimer = null;
+  var eggRunning = false;
+
+  // Deux canons à confettis, en bas à gauche et à droite, tirent vers le
+  // centre. Dessiné sur un canvas plein écran, retiré à la fin. La neige
+  // n'est pas touchée. Rien si l'utilisateur a réduit les animations.
+  function launchConfetti() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    var w = window.innerWidth;
+    var h = window.innerHeight;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var canvas = document.createElement("canvas");
+    canvas.className = "confetti";
+    canvas.setAttribute("aria-hidden", "true");
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.scale(dpr, dpr);
+    document.body.appendChild(canvas);
+
+    var pieces = [];
+    for (var i = 0; i < CONFETTI_COUNT; i++) {
+      var fromLeft = i % 2 === 0;
+      pieces.push({
+        x: fromLeft ? -10 : w + 10,
+        y: h * (0.7 + Math.random() * 0.2),
+        vx: (fromLeft ? 1 : -1) * w * (0.15 + Math.random() * 0.8),
+        vy: -h * (0.8 + Math.random() * 0.9),
+        size: 6 + Math.random() * 6,
+        color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 10,
+        flip: Math.random() * Math.PI * 2,
+        flipSpeed: 4 + Math.random() * 6,
+      });
+    }
+
+    var start = null;
+    var last = null;
+
+    function frame(now) {
+      if (start === null) start = last = now;
+      var elapsed = (now - start) / 1000;
+      // Borné à 0,25 s : si le navigateur ralentit l'affichage, les
+      // confettis suivent quand même le temps réel sans faire de bond.
+      var dt = Math.min((now - last) / 1000, 0.25);
+      last = now;
+
+      ctx.clearRect(0, 0, w, h);
+      // Fondu sur la dernière seconde.
+      ctx.globalAlpha = Math.max(0, Math.min(1, CONFETTI_LIFE - elapsed));
+
+      pieces.forEach(function (p) {
+        p.vx *= Math.exp(-1.1 * dt); // frottement de l'air
+        p.vy = Math.min(p.vy + 1.4 * h * dt, 0.4 * h); // gravité, puis chute en papillonnant
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.angle += p.spin * dt;
+        p.flip += p.flipSpeed * dt;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.scale(1, Math.cos(p.flip)); // le confetti tourne sur lui-même
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+        ctx.restore();
+      });
+
+      if (elapsed < CONFETTI_LIFE) window.requestAnimationFrame(frame);
+      else canvas.remove();
+    }
+
+    window.requestAnimationFrame(frame);
+  }
+
+  function playEgg() {
+    eggRunning = true;
+    var usual = el.title.textContent;
+    crownTitle(EGG_MESSAGE, true);
+    launchConfetti();
+
+    setTimeout(function () {
+      crownTitle(usual);
+      eggRunning = false;
+    }, EGG_DURATION);
+  }
+
+  function onHatClick() {
+    if (eggRunning) return;
+    clearTimeout(hatTimer);
+    hatClicks += 1;
+
+    if (hatClicks >= EGG_CLICKS) {
+      hatClicks = 0;
+      playEgg();
+      return;
+    }
+    hatTimer = setTimeout(function () {
+      hatClicks = 0;
+    }, EGG_CLICK_GAP);
+  }
+
+  function renderSeason() {
+    if (cfg.saison !== "noel") return;
+    el.root.setAttribute("data-saison", "noel");
+    crownTitle(el.title ? el.title.textContent : "");
+    buildSnow();
+  }
+
   /* --- Rendu statique ---------------------------------------- */
 
   function renderChrome() {
@@ -137,24 +332,9 @@
     badge.className = "tile__badge";
     badge.setAttribute("aria-hidden", "true");
     var colors = app.color || [];
-    function paintInitials() {
-      badge.style.backgroundImage =
-        "linear-gradient(160deg, " + (colors[0] || "#7b8ea3") + ", " + (colors[1] || "#4b5c70") + ")";
-      badge.textContent = app.initials || (app.name || "?").slice(0, 2).toUpperCase();
-    }
-
-    // `icon` facultatif : l'image remplace la pastille à initiales.
-    // Si elle ne se charge pas, on retombe sur les initiales.
-    if (app.icon) {
-      var icon = document.createElement("img");
-      icon.className = "tile__icon";
-      icon.alt = "";
-      icon.src = app.icon;
-      icon.addEventListener("error", paintInitials);
-      badge.appendChild(icon);
-    } else {
-      paintInitials();
-    }
+    badge.style.backgroundImage =
+      "linear-gradient(160deg, " + (colors[0] || "#7b8ea3") + ", " + (colors[1] || "#4b5c70") + ")";
+    badge.textContent = app.initials || (app.name || "?").slice(0, 2).toUpperCase();
 
     var body = document.createElement("div");
     body.className = "tile__body";
@@ -233,6 +413,7 @@
   /* --- Démarrage ---------------------------------------------- */
 
   renderChrome();
+  renderSeason();
   render("");
   bind();
 })();

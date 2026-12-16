@@ -356,15 +356,6 @@ a:hover { color: var(--accent-hover); }
   letter-spacing: 0.01em;
 }
 
-/* Icône propre à l'application (champ `icon` de config.js). */
-.tile__icon {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
-  object-fit: cover;
-}
-
 .tile__body { min-width: 0; }
 .tile__name {
   display: flex;
@@ -420,6 +411,90 @@ a:hover { color: var(--accent-hover); }
   margin: 0;
 }
 
+/* --- Décor de saison : Noël ----------------------------------
+   Actif quand config.js contient `saison: 'noel'` (portal.js pose
+   alors data-saison="noel" et crée .snow et .hero__initial). */
+
+/* Neige : couche fixe sur toute la fenêtre, placée avant .shell dans
+   le document, donc derrière le contenu. Ne capte aucun clic. */
+.snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Le flocon descend ; son disque (::before) se balance à son rythme. */
+.snow__flake {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  animation: snowFall var(--fall) linear var(--delay) infinite;
+}
+.snow__flake::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #fff;
+  opacity: var(--glow);
+  /* Halo bleuté : sans lui, un flocon blanc ne se voit pas sur fond clair. */
+  box-shadow: 0 0 4px 1px oklch(0.62 0.09 255 / 0.55), 0 1px 2px oklch(0.4 0.08 255 / 0.3);
+  animation: snowSway var(--sway) ease-in-out var(--delay) infinite alternate;
+}
+
+@keyframes snowFall {
+  /* Chute en biais : un vent léger pousse la neige vers la droite. */
+  from { transform: translate(-60px, 0); opacity: 0; }
+  8%   { opacity: 1; }
+  90%  { opacity: 1; }
+  to   { transform: translate(60px, calc(100vh + 24px)); opacity: 0; }
+}
+@keyframes snowSway {
+  from { transform: translateX(-14px); }
+  to   { transform: translateX(14px); }
+}
+
+/* Chapeau posé sur la première lettre du titre. Dimensions en `em` :
+   il suit la taille du titre, y compris sur mobile. */
+.hero__initial {
+  position: relative;
+  display: inline-block;
+}
+.hero__hat {
+  position: absolute;
+  left: -0.46em;
+  top: -0.25em;
+  width: 0.9em;
+  height: 0.68em;
+  background: url("../noel-hat.svg") no-repeat center / contain;
+  /* scaleX(-1) : le pompon retombe à gauche, vers l'extérieur du titre. */
+  transform: rotate(-16deg) scaleX(-1);
+  filter: drop-shadow(0 1px 1.5px oklch(0.3 0.03 250 / 0.3));
+  transition: transform 0.12s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Message de l'easter egg : le bonnet est centré sur la lettre (un « J »
+   est plus étroit qu'un « B », le décalage habituel le sortirait du titre). */
+.hero__initial--egg .hero__hat { left: calc(50% - 0.45em); }
+
+/* Le bonnet s'enfonce au clic : seul indice de l'easter egg (portal.js). */
+.hero__hat:active { transform: rotate(-24deg) scaleX(-1) scale(0.9); }
+
+/* Confettis de l'easter egg : canvas plein écran, par-dessus la page,
+   créé puis retiré par portal.js. Ne capte aucun clic. */
+.confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
 /* --- Responsive ---------------------------------------------- */
 @media (max-width: 720px) {
   :root { --gutter: 20px; }
@@ -456,4 +531,7 @@ a:hover { color: var(--accent-hover); }
   .announcement__viewport { mask-image: none; -webkit-mask-image: none; }
   .announcement__item { white-space: normal; }
   .announcement__item[aria-hidden="true"] { display: none; }
+
+  /* Pas de neige : figée par la règle ci-dessus, elle resterait invisible. */
+  .snow { display: none; }
 }

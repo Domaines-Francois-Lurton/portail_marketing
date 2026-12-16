@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 50">
+  <!-- Bonnet de Noël dessiné pour le portail (décor de saison). -->
+  <path d="M8 38 C10 20 24 5 37 5 C44 5 53 15 58 27 L50 30 C48 26 46 23 44 21 C46 27 47 33 47 38 Z" fill="#e32a17"/>
+  <path d="M8 38 C10 20 24 5 37 5 C25 10 17 22 16 38 Z" fill="#c9200f"/>
+  <rect x="3" y="33" width="48" height="13" rx="6.5" fill="#ffffff"/>
+  <path d="M9.5 46 H44.5 A6.5 6.5 0 0 0 51 39.5 C40 42 20 42 3 39.5 A6.5 6.5 0 0 0 9.5 46 Z" fill="#e9e7ea"/>
+  <circle cx="57" cy="31" r="6.5" fill="#ffffff"/>
+  <path d="M51.2 34 A6.5 6.5 0 0 0 63.4 32.2 C59.5 35 55 35.300 51.200 34 Z" fill="#e9e7ea"/>
+</svg>
