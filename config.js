@@ -113,5 +113,13 @@ window.PORTAL_CONFIG = {
       url: 'https://domaines-francois-lurton.github.io/DM/',
       desc: 'Portefeuille des marques François Lurton.',
     },
+    {
+      id: 'generateur-ft',
+      name: 'Générateur de Fiches Techniques',
+      initials: 'FT',
+      color: ['oklch(0.74 0.15 135)', 'oklch(0.59 0.16 140)'],
+      url: 'https://generateur-ft.web.app/',
+      desc: 'Création et mise en forme des fiches techniques DFL.',
+    },
   ],
 };
